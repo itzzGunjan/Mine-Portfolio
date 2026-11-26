@@ -15,7 +15,7 @@ const API = 'https://api.github.com';
 const CACHE_TTL_MS = 60 * 60 * 1000;
 const NEW_FOR_DAYS = 30;
 
-const cacheKey = (username) => `gh-activity:v1:${username.toLowerCase()}`;
+const cacheKey = (username) => `gh-activity:v2:${username.toLowerCase()}`;
 
 /** Which repositories are worth showing. Pure, so it is unit-tested. */
 export function selectRepos(repos, { username, exclude = [], skipUrls = [], topic = null, max = 6 }) {
@@ -23,7 +23,6 @@ export function selectRepos(repos, { username, exclude = [], skipUrls = [], topi
   const skip = new Set(skipUrls.map((u) => u.toLowerCase().replace(/\/+$/, '')));
   return repos
     .filter((r) => !r.fork && !r.archived && !r.disabled && !r.private)
-    .filter((r) => r.size > 0) // empty repositories have nothing to show yet
     .filter((r) => r.name.toLowerCase() !== username.toLowerCase()) // profile README repo
     .filter((r) => !excluded.has(r.name.toLowerCase()))
     .filter((r) => !skip.has(r.html_url.toLowerCase()))
@@ -82,26 +81,41 @@ async function getJSON(url, fetchImpl) {
   const res = await fetchImpl(url, { headers: { Accept: 'application/vnd.github+json' } });
   if (!res.ok) {
     const limited = res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0';
-    throw new Error(limited ? 'GitHub rate limit reached' : `GitHub API ${res.status}`);
+    const err = new Error(limited ? 'GitHub rate limit reached' : `GitHub API ${res.status}`);
+    err.status = res.status;
+    throw err;
   }
   return res.json();
 }
 
-/** Fetches the selected repositories with their latest commits (1 + max API calls). */
+const EMPTY = Symbol('empty repository');
+
+/**
+ * Fetches the selected repositories with their latest commits. A few extra candidates
+ * are checked so that empty repositories can be dropped without showing fewer cards.
+ *
+ * Emptiness is decided by the commits endpoint (409 = no commits), not by the repo's
+ * `size`: GitHub reports size 0 for a while after the first push, which would hide
+ * brand-new repositories.
+ */
 export async function fetchActivity(config, fetchImpl = fetch) {
+  const max = config.max ?? 6;
   const repos = await getJSON(
     `${API}/users/${config.username}/repos?type=owner&sort=pushed&direction=desc&per_page=100`,
     fetchImpl,
   );
-  const picked = selectRepos(repos, config);
+  const candidates = selectRepos(repos, { ...config, max: max + 3 });
   const commits = await Promise.all(
-    picked.map((r) =>
+    candidates.map((r) =>
       getJSON(`${API}/repos/${r.full_name}/commits?per_page=1`, fetchImpl)
-        .then((list) => list[0] || null)
-        .catch(() => null), // empty repo or a hiccup: fall back to pushed_at
+        .then((list) => list[0] || EMPTY)
+        .catch((err) => (err.status === 409 ? EMPTY : null)), // other errors: use pushed_at
     ),
   );
-  return picked.map((r, i) => toCard(r, commits[i]));
+  return candidates
+    .map((r, i) => (commits[i] === EMPTY ? null : toCard(r, commits[i])))
+    .filter(Boolean)
+    .slice(0, max);
 }
 
 function readCache(username) {

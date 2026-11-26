@@ -37,7 +37,6 @@ describe('selectRepos', () => {
       repo('gone', { archived: true }),
       repo('itzzGunjan'),
       repo('ETHARA-TI'),
-      repo('empty', { size: 0 }),
     ];
     expect(selectRepos(repos, config).map((r) => r.name)).toEqual(['newest', 'middle', 'old']);
   });
@@ -79,23 +78,36 @@ describe('timeAgo', () => {
 });
 
 describe('fetchActivity', () => {
-  it('fetches repos, then each latest commit, tolerating empty repos', async () => {
+  it('shows a just-pushed repo (size 0) and drops repos with no commits', async () => {
     const calls = [];
     const fakeFetch = async (url) => {
       calls.push(url);
       if (url.includes('/users/')) {
-        return Response.json([repo('a', { pushed_at: '2026-11-25T00:00:00Z' }), repo('empty')]);
+        return Response.json([
+          // GitHub reports size 0 right after the first push.
+          repo('just-pushed', { size: 0, pushed_at: '2026-11-26T10:00:00Z' }),
+          repo('empty', { size: 0, pushed_at: '2026-11-25T00:00:00Z' }),
+          repo('flaky', { pushed_at: '2026-11-24T00:00:00Z' }),
+        ]);
       }
-      if (url.includes('/repos/itzzGunjan/a/commits')) {
-        return Response.json([{ sha: '123456789', html_url: 'u', commit: { message: 'fix bug', committer: { date: '2026-11-25T00:00:00Z' } } }]);
+      if (url.includes('/repos/itzzGunjan/just-pushed/commits')) {
+        return Response.json([{ sha: '123456789', html_url: 'u', commit: { message: 'first commit', committer: { date: '2026-11-26T10:00:00Z' } } }]);
       }
+      if (url.includes('/repos/itzzGunjan/flaky/commits')) return new Response('{}', { status: 500 });
       return new Response('{"message":"Git Repository is empty."}', { status: 409 });
     };
     const cards = await fetchActivity(config, fakeFetch);
-    expect(cards.map((c) => c.name)).toEqual(['a', 'empty']);
-    expect(cards[0].latestCommit.message).toBe('fix bug');
-    expect(cards[1].latestCommit).toBeNull();
+    expect(cards.map((c) => c.name)).toEqual(['just-pushed', 'flaky']);
+    expect(cards[0].latestCommit.message).toBe('first commit');
+    expect(cards[1].latestCommit).toBeNull(); // commit lookup failed: falls back to pushed_at
     expect(calls[0]).toContain('sort=pushed');
+  });
+
+  it('never shows more than max cards', async () => {
+    const many = Array.from({ length: 10 }, (_, i) => repo(`r${i}`, { pushed_at: `2026-11-${10 + i}T00:00:00Z` }));
+    const fakeFetch = async (url) =>
+      url.includes('/users/') ? Response.json(many) : Response.json([{ sha: 'x', commit: { message: 'm' } }]);
+    expect(await fetchActivity({ ...config, max: 3 }, fakeFetch)).toHaveLength(3);
   });
 
   it('reports rate limiting clearly', async () => {

@@ -1,6 +1,26 @@
 {
-  "generatedAt": "2026-11-26T12:58:40.976Z",
+  "generatedAt": "2026-11-26T15:50:57.846Z",
   "cards": [
+    {
+      "name": "Mine-Portfolio",
+      "fullName": "itzzGunjan/Mine-Portfolio",
+      "description": "",
+      "url": "https://github.com/itzzGunjan/Mine-Portfolio",
+      "homepage": "https://mine-portfolio-lemon-alpha.vercel.app",
+      "language": "JavaScript",
+      "stars": 0,
+      "topics": [],
+      "createdAt": "2026-11-26T15:28:57Z",
+      "pushedAt": "2026-11-26T15:39:39Z",
+      "isNew": true,
+      "image": "https://opengraph.githubassets.com/1/itzzGunjan/Mine-Portfolio",
+      "latestCommit": {
+        "message": "Write the README",
+        "date": "2026-11-26T15:37:05Z",
+        "url": "https://github.com/itzzGunjan/Mine-Portfolio/commit/c7831c37ffe1b401fb3c77dcee3f0e49eceb63c6",
+        "sha": "c7831c3"
+      }
+    },
     {
       "name": "task-manager",
       "fullName": "itzzGunjan/task-manager",
@@ -99,26 +119,6 @@
         "date": "2025-09-04T07:20:02Z",
         "url": "https://github.com/itzzGunjan/Store/commit/070494f299e6871eb6f09c359da2b9246e926023",
         "sha": "070494f"
-      }
-    },
-    {
-      "name": "cert",
-      "fullName": "itzzGunjan/cert",
-      "description": "or..",
-      "url": "https://github.com/itzzGunjan/cert",
-      "homepage": null,
-      "language": "HTML",
-      "stars": 0,
-      "topics": [],
-      "createdAt": "2025-08-29T22:57:22Z",
-      "pushedAt": "2025-08-29T22:57:44Z",
-      "isNew": false,
-      "image": "https://opengraph.githubassets.com/1/itzzGunjan/cert",
-      "latestCommit": {
-        "message": "Add files via upload",
-        "date": "2025-08-29T22:57:44Z",
-        "url": "https://github.com/itzzGunjan/cert/commit/b8b053133be57ecdf7e732754f97dd84cd9434be",
-        "sha": "b8b0531"
       }
     }
   ]
