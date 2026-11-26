@@ -1,0 +1,141 @@
+/**
+ * Live GitHub activity for the portfolio.
+ *
+ * Lists the user's public repositories, newest commit first, and fetches each one's
+ * latest commit. New repositories appear automatically after they are pushed; no
+ * redeploy needed.
+ *
+ * Unauthenticated GitHub API calls are limited to 60 per hour per visitor, so results
+ * are cached in localStorage for an hour. If the API fails (rate limit, offline), the
+ * last cached copy is used, then the snapshot written at build time
+ * (public/github-snapshot.json).
+ */
+
+const API = 'https://api.github.com';
+const CACHE_TTL_MS = 60 * 60 * 1000;
+const NEW_FOR_DAYS = 30;
+
+const cacheKey = (username) => `gh-activity:v1:${username.toLowerCase()}`;
+
+/** Which repositories are worth showing. Pure, so it is unit-tested. */
+export function selectRepos(repos, { username, exclude = [], skipUrls = [], topic = null, max = 6 }) {
+  const excluded = new Set(exclude.map((n) => n.toLowerCase()));
+  const skip = new Set(skipUrls.map((u) => u.toLowerCase().replace(/\/+$/, '')));
+  return repos
+    .filter((r) => !r.fork && !r.archived && !r.disabled && !r.private)
+    .filter((r) => r.size > 0) // empty repositories have nothing to show yet
+    .filter((r) => r.name.toLowerCase() !== username.toLowerCase()) // profile README repo
+    .filter((r) => !excluded.has(r.name.toLowerCase()))
+    .filter((r) => !skip.has(r.html_url.toLowerCase()))
+    .filter((r) => !topic || (r.topics || []).includes(topic))
+    .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+    .slice(0, max);
+}
+
+/** Shapes a GitHub repository (plus its latest commit) for the UI. */
+export function toCard(repo, commit, now = Date.now()) {
+  const created = new Date(repo.created_at).getTime();
+  return {
+    name: repo.name,
+    fullName: repo.full_name,
+    description: repo.description || '',
+    url: repo.html_url,
+    homepage: repo.homepage || null,
+    language: repo.language,
+    stars: repo.stargazers_count || 0,
+    topics: repo.topics || [],
+    createdAt: repo.created_at,
+    pushedAt: repo.pushed_at,
+    isNew: now - created < NEW_FOR_DAYS * 24 * 3600 * 1000,
+    // GitHub renders a social card for every public repository.
+    image: `https://opengraph.githubassets.com/1/${repo.full_name}`,
+    latestCommit: commit
+      ? {
+          message: (commit.commit?.message || '').split('\n')[0],
+          date: commit.commit?.committer?.date || commit.commit?.author?.date || repo.pushed_at,
+          url: commit.html_url,
+          sha: (commit.sha || '').slice(0, 7),
+        }
+      : null,
+  };
+}
+
+const RELATIVE = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+const UNITS = [
+  ['year', 365 * 24 * 3600],
+  ['month', 30 * 24 * 3600],
+  ['week', 7 * 24 * 3600],
+  ['day', 24 * 3600],
+  ['hour', 3600],
+  ['minute', 60],
+];
+
+export function timeAgo(iso, now = Date.now()) {
+  const seconds = (new Date(iso).getTime() - now) / 1000;
+  for (const [unit, size] of UNITS) {
+    if (Math.abs(seconds) >= size) return RELATIVE.format(Math.round(seconds / size), unit);
+  }
+  return 'just now';
+}
+
+async function getJSON(url, fetchImpl) {
+  const res = await fetchImpl(url, { headers: { Accept: 'application/vnd.github+json' } });
+  if (!res.ok) {
+    const limited = res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0';
+    throw new Error(limited ? 'GitHub rate limit reached' : `GitHub API ${res.status}`);
+  }
+  return res.json();
+}
+
+/** Fetches the selected repositories with their latest commits (1 + max API calls). */
+export async function fetchActivity(config, fetchImpl = fetch) {
+  const repos = await getJSON(
+    `${API}/users/${config.username}/repos?type=owner&sort=pushed&direction=desc&per_page=100`,
+    fetchImpl,
+  );
+  const picked = selectRepos(repos, config);
+  const commits = await Promise.all(
+    picked.map((r) =>
+      getJSON(`${API}/repos/${r.full_name}/commits?per_page=1`, fetchImpl)
+        .then((list) => list[0] || null)
+        .catch(() => null), // empty repo or a hiccup: fall back to pushed_at
+    ),
+  );
+  return picked.map((r, i) => toCard(r, commits[i]));
+}
+
+function readCache(username) {
+  try {
+    const raw = localStorage.getItem(cacheKey(username));
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(username, cards) {
+  try {
+    localStorage.setItem(cacheKey(username), JSON.stringify({ at: Date.now(), cards }));
+  } catch {
+    /* storage full or blocked: caching is only an optimisation */
+  }
+}
+
+/**
+ * Cached activity: fresh cache -> live API -> stale cache -> build-time snapshot.
+ * Returns { cards, source } where source is 'cache' | 'live' | 'stale' | 'snapshot'.
+ */
+export async function loadActivity(config, fetchImpl = fetch) {
+  const cached = readCache(config.username);
+  if (cached && Date.now() - cached.at < CACHE_TTL_MS) return { cards: cached.cards, source: 'cache' };
+  try {
+    const cards = await fetchActivity(config, fetchImpl);
+    writeCache(config.username, cards);
+    return { cards, source: 'live' };
+  } catch (err) {
+    if (cached) return { cards: cached.cards, source: 'stale' };
+    const snapshot = await fetchImpl('/github-snapshot.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (snapshot?.cards?.length) return { cards: snapshot.cards, source: 'snapshot' };
+    throw err;
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-11-26T12:58:40.976Z",
+  "cards": [
+    {
+      "name": "task-manager",
+      "fullName": "itzzGunjan/task-manager",
+      "description": "",
+      "url": "https://github.com/itzzGunjan/task-manager",
+      "homepage": "https://task-manager-psi-three.vercel.app",
+      "language": "JavaScript",
+      "stars": 0,
+      "topics": [],
+      "createdAt": "2026-04-30T22:32:03Z",
+      "pushedAt": "2026-05-01T07:16:20Z",
+      "isNew": false,
+      "image": "https://opengraph.githubassets.com/1/itzzGunjan/task-manager",
+      "latestCommit": {
+        "message": "add railway backend docker deploy config",
+        "date": "2026-05-01T07:16:13Z",
+        "url": "https://github.com/itzzGunjan/task-manager/commit/ea447301f98038a00668c5526c573361d0d08019",
+        "sha": "ea44730"
+      }
+    },
+    {
+      "name": "LangChain_Models",
+      "fullName": "itzzGunjan/LangChain_Models",
+      "description": "Repo for the Langchain model",
+      "url": "https://github.com/itzzGunjan/LangChain_Models",
+      "homepage": null,
+      "language": "Python",
+      "stars": 1,
+      "topics": [],
+      "createdAt": "2026-04-18T17:15:25Z",
+      "pushedAt": "2026-04-24T05:11:49Z",
+      "isNew": false,
+      "image": "https://opengraph.githubassets.com/1/itzzGunjan/LangChain_Models",
+      "latestCommit": {
+        "message": "implemented llm models, Chat Models",
+        "date": "2026-04-24T05:11:36Z",
+        "url": "https://github.com/itzzGunjan/LangChain_Models/commit/652ef180440a8dbfee2e1962275b294c8c63c710",
+        "sha": "652ef18"
+      }
+    },
+    {
+      "name": "Portfolio",
+      "fullName": "itzzGunjan/Portfolio",
+      "description": "",
+      "url": "https://github.com/itzzGunjan/Portfolio",
+      "homepage": null,
+      "language": "HTML",
+      "stars": 0,
+      "topics": [],
+      "createdAt": "2025-09-04T20:51:35Z",
+      "pushedAt": "2025-09-25T18:22:15Z",
+      "isNew": false,
+      "image": "https://opengraph.githubassets.com/1/itzzGunjan/Portfolio",
+      "latestCommit": {
+        "message": "Add files via upload",
+        "date": "2025-09-25T18:22:15Z",
+        "url": "https://github.com/itzzGunjan/Portfolio/commit/0eb57259add2c6417d76710ec670a81ab500a5cd",
+        "sha": "0eb5725"
+      }
+    },
+    {
+      "name": "quiz-app",
+      "fullName": "itzzGunjan/quiz-app",
+      "description": "",
+      "url": "https://github.com/itzzGunjan/quiz-app",
+      "homepage": null,
+      "language": "JavaScript",
+      "stars": 0,
+      "topics": [],
+      "createdAt": "2025-09-04T18:19:08Z",
+      "pushedAt": "2025-09-04T20:01:41Z",
+      "isNew": false,
+      "image": "https://opengraph.githubassets.com/1/itzzGunjan/quiz-app",
+      "latestCommit": {
+        "message": "Merge branch 'master' of https://github.com/itzzGunjan/quiz-app",
+        "date": "2025-09-04T19:58:35Z",
+        "url": "https://github.com/itzzGunjan/quiz-app/commit/7c41e62acae68c8342181876231787b50d5e8267",
+        "sha": "7c41e62"
+      }
+    },
+    {
+      "name": "Store",
+      "fullName": "itzzGunjan/Store",
+      "description": "An ecommerce store...",
+      "url": "https://github.com/itzzGunjan/Store",
+      "homepage": null,
+      "language": "JavaScript",
+      "stars": 1,
+      "topics": [],
+      "createdAt": "2025-08-30T14:31:06Z",
+      "pushedAt": "2025-09-04T07:20:03Z",
+      "isNew": false,
+      "image": "https://opengraph.githubassets.com/1/itzzGunjan/Store",
+      "latestCommit": {
+        "message": "Update",
+        "date": "2025-09-04T07:20:02Z",
+        "url": "https://github.com/itzzGunjan/Store/commit/070494f299e6871eb6f09c359da2b9246e926023",
+        "sha": "070494f"
+      }
+    },
+    {
+      "name": "cert",
+      "fullName": "itzzGunjan/cert",
+      "description": "or..",
+      "url": "https://github.com/itzzGunjan/cert",
+      "homepage": null,
+      "language": "HTML",
+      "stars": 0,
+      "topics": [],
+      "createdAt": "2025-08-29T22:57:22Z",
+      "pushedAt": "2025-08-29T22:57:44Z",
+      "isNew": false,
+      "image": "https://opengraph.githubassets.com/1/itzzGunjan/cert",
+      "latestCommit": {
+        "message": "Add files via upload",
+        "date": "2025-08-29T22:57:44Z",
+        "url": "https://github.com/itzzGunjan/cert/commit/b8b053133be57ecdf7e732754f97dd84cd9434be",
+        "sha": "b8b0531"
+      }
+    }
+  ]
+}
