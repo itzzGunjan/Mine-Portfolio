@@ -1,0 +1,45 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g" cx="80%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#6F8AA3" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#6F8AA3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#f3efe6" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#15130f"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <text x="80" y="110" font-family="'JetBrains Mono', Menlo, monospace" font-size="22" letter-spacing="4" fill="#6F8AA3">BACKEND · GO</text>
+  <text x="80" y="180" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" fill="#f3efe6">llm-gateway</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9c958a"/></marker></defs>
+  <text x="80" y="230" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#9c958a">One endpoint for Claude, OpenAI and local models</text>
+  <rect x="80" y="360" width="200" height="110" rx="14" fill="none" fill-opacity="0" stroke="#A9846A" stroke-width="2"/>
+  <text x="180.0" y="409.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Services</text>
+  <text x="180.0" y="439.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">any SDK</text>
+  <line x1="280" y1="415" x2="340" y2="415" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="340" y="290" width="420" height="250" rx="14" fill="none" fill-opacity="0" stroke="#6F8AA3" stroke-width="2"/>
+  <text x="550.0" y="423.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6"></text>
+  <text x="550" y="330" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="18" fill="#6F8AA3">GATEWAY</text>
+  <text x="380" y="380" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">· virtual keys + budgets</text>
+  <text x="380" y="418" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">· Redis rate limits (Lua)</text>
+  <text x="380" y="456" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">· retry · fallback · breaker</text>
+  <text x="380" y="494" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">· cache · streaming · metering</text>
+  <line x1="760" y1="415" x2="830" y2="340" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="760" y1="415" x2="830" y2="415" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="760" y1="415" x2="830" y2="490" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="830" y="310" width="290" height="60" rx="14" fill="#6F8AA3" fill-opacity="0.9" stroke="#6F8AA3" stroke-width="2"/>
+  <text x="975.0" y="348.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#15130f">Anthropic</text>
+  <rect x="830" y="385" width="290" height="60" rx="14" fill="none" fill-opacity="0" stroke="#6F8AA3" stroke-width="2"/>
+  <text x="975.0" y="423.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Backup key / region</text>
+  <rect x="830" y="460" width="290" height="60" rx="14" fill="none" fill-opacity="0" stroke="#6F8AA3" stroke-width="2"/>
+  <text x="975.0" y="498.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">OpenAI · Ollama</text>
+  <rect x="340" y="600" width="420" height="80" rx="14" fill="none" fill-opacity="0" stroke="#8A9A8B" stroke-width="2"/>
+  <text x="550.0" y="634.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Redis</text>
+  <text x="550.0" y="664.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">limits · usage · cache</text>
+  <rect x="830" y="600" width="290" height="80" rx="14" fill="none" fill-opacity="0" stroke="#A9846A" stroke-width="2"/>
+  <text x="975.0" y="634.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Prometheus</text>
+  <text x="975.0" y="664.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">Grafana</text>
+
+</svg>

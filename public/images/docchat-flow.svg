@@ -1,0 +1,45 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g" cx="80%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#A9846A" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#A9846A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#f3efe6" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#15130f"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <text x="80" y="110" font-family="'JetBrains Mono', Menlo, monospace" font-size="22" letter-spacing="4" fill="#A9846A">FULL STACK · RAG</text>
+  <text x="80" y="180" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" fill="#f3efe6">DocChat: chat with your PDFs</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9c958a"/></marker></defs>
+  <rect x="80" y="290" width="220" height="100" rx="14" fill="#A9846A" fill-opacity="0.9" stroke="#A9846A" stroke-width="2"/>
+  <text x="190.0" y="334.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#15130f">React UI</text>
+  <text x="190.0" y="364.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#15130f" fill-opacity="0.7">TypeScript · Tailwind</text>
+  <line x1="300" y1="340" x2="360" y2="340" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="360" y="290" width="220" height="100" rx="14" fill="none" fill-opacity="0" stroke="#8A9A8B" stroke-width="2"/>
+  <text x="470.0" y="334.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">FastAPI</text>
+  <text x="470.0" y="364.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">SSE streaming</text>
+  <line x1="580" y1="340" x2="640" y2="340" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="640" y="290" width="220" height="100" rx="14" fill="none" fill-opacity="0" stroke="#8A9A8B" stroke-width="2"/>
+  <text x="750.0" y="334.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Hybrid search</text>
+  <text x="750.0" y="364.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">BM25 + bge-small</text>
+  <line x1="860" y1="340" x2="920" y2="340" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="920" y="290" width="200" height="100" rx="14" fill="none" fill-opacity="0" stroke="#A9846A" stroke-width="2"/>
+  <text x="1020.0" y="334.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">SQLite</text>
+  <text x="1020.0" y="364.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">docs · vectors · chats</text>
+  <line x1="470" y1="390" x2="470" y2="450" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="160" y="460" width="280" height="90" rx="14" fill="#C76A4A" fill-opacity="0.9" stroke="#C76A4A" stroke-width="2"/>
+  <text x="300.0" y="499.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#15130f">Claude</text>
+  <text x="300.0" y="529.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#15130f" fill-opacity="0.7">search_result citations</text>
+  <rect x="460" y="460" width="280" height="90" rx="14" fill="none" fill-opacity="0" stroke="#8A9A8B" stroke-width="2"/>
+  <text x="600.0" y="499.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Ollama</text>
+  <text x="600.0" y="529.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">free local LLM</text>
+  <rect x="760" y="460" width="280" height="90" rx="14" fill="none" fill-opacity="0" stroke="#A9846A" stroke-width="2"/>
+  <text x="900.0" y="499.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Demo</text>
+  <text x="900.0" y="529.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">no model needed</text>
+  <text x="80" y="640" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">Every [n] opens the cited page with the exact sentences highlighted</text>
+  <text x="80" y="680" font-family="'JetBrains Mono', Menlo, monospace" font-size="18" fill="#9c958a">18 backend tests · Vitest · Docker · verified end to end in the browser</text>
+
+</svg>

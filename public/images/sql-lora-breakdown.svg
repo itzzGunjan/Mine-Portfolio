@@ -1,0 +1,34 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g" cx="80%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#8A9A8B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#8A9A8B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#f3efe6" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#15130f"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <text x="80" y="110" font-family="'JetBrains Mono', Menlo, monospace" font-size="22" letter-spacing="4" fill="#8A9A8B">BY QUERY TYPE</text>
+  <text x="80" y="180" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" fill="#f3efe6">Where fine-tuning helped</text>
+  <text x="80" y="290" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">Filter / select · base</text>
+  <rect x="80" y="300" width="860" height="44" rx="8" fill="#f3efe6" fill-opacity="0.06"/>
+  <rect x="80" y="300" width="564" height="44" rx="8" fill="#9c958a"/>
+  <text x="660" y="332" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#9c958a">65.6%</text>
+  <text x="80" y="368" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">Filter / select · LoRA</text>
+  <rect x="80" y="378" width="860" height="44" rx="8" fill="#f3efe6" fill-opacity="0.06"/>
+  <rect x="80" y="378" width="771" height="44" rx="8" fill="#8A9A8B"/>
+  <text x="867" y="410" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#8A9A8B">89.6%</text>
+  <text x="80" y="446" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">Aggregate · base</text>
+  <rect x="80" y="456" width="860" height="44" rx="8" fill="#f3efe6" fill-opacity="0.06"/>
+  <rect x="80" y="456" width="401" height="44" rx="8" fill="#9c958a"/>
+  <text x="497" y="488" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#9c958a">46.6%</text>
+  <text x="80" y="524" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">Aggregate · LoRA</text>
+  <rect x="80" y="534" width="860" height="44" rx="8" fill="#f3efe6" fill-opacity="0.06"/>
+  <rect x="80" y="534" width="654" height="44" rx="8" fill="#8A9A8B"/>
+  <text x="750" y="566" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#8A9A8B">76.0%</text>
+  <text x="80" y="700" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#9c958a">Case-insensitive scoring separates learned dataset conventions from real gains (71.6% → 84.8%)</text>
+
+</svg>

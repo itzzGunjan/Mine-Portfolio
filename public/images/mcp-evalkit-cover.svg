@@ -1,0 +1,41 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g" cx="80%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#C76A4A" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#C76A4A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#f3efe6" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#15130f"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <text x="80" y="110" font-family="'JetBrains Mono', Menlo, monospace" font-size="22" letter-spacing="4" fill="#C76A4A">AI ENGINEERING</text>
+  <text x="80" y="180" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" fill="#f3efe6">mcp-evalkit</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9c958a"/></marker></defs>
+  <text x="80" y="230" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#9c958a">Benchmark LLM agents on multi-step MCP tool-calling tasks</text>
+  <rect x="80" y="320" width="220" height="110" rx="14" fill="none" fill-opacity="0" stroke="#A9846A" stroke-width="2"/>
+  <text x="190.0" y="369.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Task</text>
+  <text x="190.0" y="399.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">prompt + world</text>
+  <line x1="300" y1="375" x2="370" y2="375" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="370" y="300" width="260" height="150" rx="14" fill="#C76A4A" fill-opacity="0.9" stroke="#C76A4A" stroke-width="2"/>
+  <text x="500.0" y="369.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#15130f">Agent loop</text>
+  <text x="500.0" y="399.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#15130f" fill-opacity="0.7">Claude · OpenAI · Ollama</text>
+  <line x1="630" y1="375" x2="700" y2="375" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="700" y="270" width="200" height="60" rx="14" fill="none" fill-opacity="0" stroke="#8A9A8B" stroke-width="2"/>
+  <text x="800.0" y="308.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">mail</text>
+  <rect x="700" y="345" width="200" height="60" rx="14" fill="none" fill-opacity="0" stroke="#8A9A8B" stroke-width="2"/>
+  <text x="800.0" y="383.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">crm</text>
+  <rect x="700" y="420" width="200" height="60" rx="14" fill="none" fill-opacity="0" stroke="#8A9A8B" stroke-width="2"/>
+  <text x="800.0" y="458.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">wiki</text>
+  <text x="800" y="515" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#9c958a">MCP servers · Docker sandbox</text>
+  <line x1="800" y1="540" x2="800" y2="590" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="560" y="600" width="480" height="110" rx="14" fill="none" fill-opacity="0" stroke="#C76A4A" stroke-width="2"/>
+  <text x="800.0" y="649.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Hybrid grader</text>
+  <text x="800.0" y="679.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">pytest checks + LLM-judge rubric</text>
+  <rect x="80" y="600" width="420" height="110" rx="14" fill="none" fill-opacity="0" stroke="#A9846A" stroke-width="2"/>
+  <text x="290.0" y="649.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Calibration</text>
+  <text x="290.0" y="679.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">reference 1.0 · no-op 0.0</text>
+
+</svg>

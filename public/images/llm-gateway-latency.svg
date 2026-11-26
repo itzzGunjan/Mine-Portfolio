@@ -1,0 +1,47 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g" cx="80%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#6F8AA3" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#6F8AA3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#f3efe6" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#15130f"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <text x="80" y="110" font-family="'JetBrains Mono', Menlo, monospace" font-size="22" letter-spacing="4" fill="#6F8AA3">LOAD TEST · K6</text>
+  <text x="80" y="180" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" fill="#f3efe6">+0.9 ms p50 overhead at 500 rps</text>
+  <text x="80" y="290" font-family="'JetBrains Mono', Menlo, monospace" font-size="18" letter-spacing="2" fill="#9c958a">LOAD</text>
+  <text x="280" y="290" font-family="'JetBrains Mono', Menlo, monospace" font-size="18" letter-spacing="2" fill="#9c958a">PATH</text>
+  <text x="500" y="290" font-family="'JetBrains Mono', Menlo, monospace" font-size="18" letter-spacing="2" fill="#9c958a">P50</text>
+  <text x="700" y="290" font-family="'JetBrains Mono', Menlo, monospace" font-size="18" letter-spacing="2" fill="#9c958a">P99</text>
+  <text x="930" y="290" font-family="'JetBrains Mono', Menlo, monospace" font-size="18" letter-spacing="2" fill="#9c958a">ERRORS</text>
+  <line x1="80" y1="310" x2="1090" y2="310" stroke="#f3efe6" stroke-opacity="0.12"/>
+  <text x="80" y="350" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">500 rps</text>
+  <text x="280" y="350" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">direct</text>
+  <text x="500" y="350" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">50.8 ms</text>
+  <text x="700" y="350" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">52.0 ms</text>
+  <text x="930" y="350" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#6F8AA3">0%</text>
+  <line x1="80" y1="374" x2="1090" y2="374" stroke="#f3efe6" stroke-opacity="0.12"/>
+  <text x="80" y="414" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">500 rps</text>
+  <text x="280" y="414" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">gateway</text>
+  <text x="500" y="414" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">51.7 ms</text>
+  <text x="700" y="414" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">57.2 ms</text>
+  <text x="930" y="414" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#6F8AA3">0%</text>
+  <line x1="80" y1="438" x2="1090" y2="438" stroke="#f3efe6" stroke-opacity="0.12"/>
+  <text x="80" y="478" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">2,000 rps</text>
+  <text x="280" y="478" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">direct</text>
+  <text x="500" y="478" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">50.7 ms</text>
+  <text x="700" y="478" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">53.2 ms</text>
+  <text x="930" y="478" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#6F8AA3">0%</text>
+  <line x1="80" y1="502" x2="1090" y2="502" stroke="#f3efe6" stroke-opacity="0.12"/>
+  <text x="80" y="542" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">2,000 rps</text>
+  <text x="280" y="542" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">gateway</text>
+  <text x="500" y="542" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">51.8 ms</text>
+  <text x="700" y="542" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#f3efe6">101.9 ms</text>
+  <text x="930" y="542" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#6F8AA3">0%</text>
+  <text x="80" y="680" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#9c958a">Auth, Redis rate limit, budget check, proxying and metering per request · M1 Pro laptop</text>
+
+</svg>

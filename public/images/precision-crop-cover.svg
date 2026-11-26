@@ -1,0 +1,26 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g" cx="80%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#8A9A8B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#8A9A8B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#f3efe6" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#15130f"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <text x="80" y="110" font-family="'JetBrains Mono', Menlo, monospace" font-size="22" letter-spacing="4" fill="#8A9A8B">MACHINE LEARNING</text>
+  <text x="80" y="180" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" fill="#f3efe6">Precision Crop Recommender</text>
+  <text x="80" y="320" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">Crop recommendation accuracy</text>
+  <rect x="80" y="330" width="860" height="56" rx="8" fill="#f3efe6" fill-opacity="0.06"/>
+  <rect x="80" y="330" width="838" height="56" rx="8" fill="#8A9A8B"/>
+  <text x="934" y="362" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#8A9A8B">97.5%</text>
+  <text x="80" y="410" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#f3efe6">Fertilizer prediction accuracy</text>
+  <rect x="80" y="420" width="860" height="56" rx="8" fill="#f3efe6" fill-opacity="0.06"/>
+  <rect x="80" y="420" width="824" height="56" rx="8" fill="#8A9A8B"/>
+  <text x="920" y="452" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#8A9A8B">95.8%</text>
+  <text x="80" y="640" font-family="'JetBrains Mono', Menlo, monospace" font-size="20" fill="#9c958a">soil N · P · K · temperature · humidity · pH · rainfall → KNN → FastAPI</text>
+
+</svg>
