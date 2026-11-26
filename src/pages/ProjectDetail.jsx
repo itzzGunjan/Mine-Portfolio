@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
-import { projects } from '../data/mockData';
+import { projects as allProjects } from '../data/mockData';
+import { usePublishedProjects } from '../lib/usePublishedProjects';
 import { Container } from '../components/Container';
 import { SpotlightCursor } from '../components/SpotlightCursor';
 import { ProjectShowcase } from '../components/ProjectShowcase';
@@ -107,7 +108,11 @@ const pop = {
 
 export function ProjectDetail() {
   const { id } = useParams();
+  const { projects, ready } = usePublishedProjects();
   const project = projects.find((p) => p.id === id);
+  // A project that exists but is not confirmed on GitHub yet: wait for the live
+  // check before redirecting, in case its repository was pushed after this build.
+  const checking = !project && !ready && allProjects.some((p) => p.id === id);
   const pageRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -129,7 +134,7 @@ export function ProjectDetail() {
   }, [id]);
 
   if (!project) {
-    return <Navigate to="/" replace />;
+    return checking ? null : <Navigate to="/" replace />;
   }
 
   const index = projects.indexOf(project);

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { personalInfo, projects } from '../data/mockData';
+import { personalInfo } from '../data/mockData';
+import { usePublishedProjects } from '../lib/usePublishedProjects';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { ProjectGrid } from '../components/ProjectGrid';
@@ -11,6 +12,7 @@ import { GitHubActivity } from '../sections/GitHubActivity';
  */
 export function AllProjects() {
   const navigate = useNavigate();
+  const { projects } = usePublishedProjects();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -54,7 +56,7 @@ export function AllProjects() {
       {/* Project List */}
       <div className="w-full px-6 md:px-12 lg:px-20 pt-12 md:pt-16 pb-32">
         <div className="max-w-[87.5rem] mx-auto">
-          <ProjectGrid projects={projects} />
+          {projects.length > 0 && <ProjectGrid projects={projects} />}
           <GitHubActivity className="mt-24 md:mt-32" />
         </div>
       </div>

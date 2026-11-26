@@ -16,6 +16,12 @@ const CACHE_TTL_MS = 60 * 60 * 1000;
 const NEW_FOR_DAYS = 30;
 
 const cacheKey = (username) => `gh-activity:v2:${username.toLowerCase()}`;
+const publishedKey = (username) => `gh-published:v1:${username.toLowerCase()}`;
+
+/** Comparable form of a repository URL: lowercase, no trailing slash or .git. */
+export function normalizeUrl(url) {
+  return (url || '').trim().toLowerCase().replace(/\/+$/, '').replace(/\.git$/, '');
+}
 
 /** Which repositories are worth showing. Pure, so it is unit-tested. */
 export function selectRepos(repos, { username, exclude = [], skipUrls = [], topic = null, max = 6 }) {
@@ -88,6 +94,23 @@ async function getJSON(url, fetchImpl) {
   return res.json();
 }
 
+// One /users/:name/repos request per page load, shared by the feed and the
+// published-projects check, to stay well inside the 60 requests/hour limit.
+const repoRequests = new Map();
+
+function getUserRepos(username, fetchImpl) {
+  const key = username.toLowerCase();
+  const hit = repoRequests.get(key);
+  if (hit && hit.fetchImpl === fetchImpl) return hit.promise;
+  const promise = getJSON(
+    `${API}/users/${username}/repos?type=owner&sort=pushed&direction=desc&per_page=100`,
+    fetchImpl,
+  );
+  promise.catch(() => repoRequests.delete(key)); // let a later call retry
+  repoRequests.set(key, { fetchImpl, promise });
+  return promise;
+}
+
 const EMPTY = Symbol('empty repository');
 
 /**
@@ -100,10 +123,7 @@ const EMPTY = Symbol('empty repository');
  */
 export async function fetchActivity(config, fetchImpl = fetch) {
   const max = config.max ?? 6;
-  const repos = await getJSON(
-    `${API}/users/${config.username}/repos?type=owner&sort=pushed&direction=desc&per_page=100`,
-    fetchImpl,
-  );
+  const repos = await getUserRepos(config.username, fetchImpl);
   const candidates = selectRepos(repos, { ...config, max: max + 3 });
   const commits = await Promise.all(
     candidates.map((r) =>
@@ -151,5 +171,42 @@ export async function loadActivity(config, fetchImpl = fetch) {
     const snapshot = await fetchImpl('/github-snapshot.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     if (snapshot?.cards?.length) return { cards: snapshot.cards, source: 'snapshot' };
     throw err;
+  }
+}
+
+// -- Which featured projects are actually on GitHub -------------------------------
+
+/** URLs of every public repository the user owns (one shared API call). */
+export async function fetchPublishedRepos(username, fetchImpl = fetch) {
+  const repos = await getUserRepos(username, fetchImpl);
+  return repos.filter((r) => !r.private).map((r) => normalizeUrl(r.html_url));
+}
+
+export function readPublishedCache(username) {
+  try {
+    const raw = localStorage.getItem(publishedKey(username));
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Published repository URLs: fresh cache, then the live API, then a stale cache.
+ * Returns null when nothing is known, so callers keep their build-time list.
+ */
+export async function loadPublishedRepos(username, fetchImpl = fetch) {
+  const cached = readPublishedCache(username);
+  if (cached && Date.now() - cached.at < CACHE_TTL_MS) return cached.urls;
+  try {
+    const urls = await fetchPublishedRepos(username, fetchImpl);
+    try {
+      localStorage.setItem(publishedKey(username), JSON.stringify({ at: Date.now(), urls }));
+    } catch {
+      /* caching is only an optimisation */
+    }
+    return urls;
+  } catch {
+    return cached ? cached.urls : null;
   }
 }

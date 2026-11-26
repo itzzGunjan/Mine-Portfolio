@@ -75,6 +75,9 @@ export const githubFeed = {
   exclude: ["Ethara-ti", "ETHARA-", "trial"],
   // Set to a topic such as "portfolio" to show only repos tagged with it on GitHub.
   topic: null,
+  // Hide featured projects (below) until their GitHub repository has been pushed, so
+  // no "GitHub" button ever leads to a 404. They appear on their own once public.
+  hideUnpublished: true,
 };
 
 export const projects = [

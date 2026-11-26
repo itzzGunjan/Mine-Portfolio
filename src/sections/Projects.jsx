@@ -2,10 +2,11 @@ import React from 'react';
 import { Container } from '../components/Container';
 import { ProjectGrid } from '../components/ProjectGrid';
 import { SectionHeader } from '../components/SectionHeader';
-import { projects } from '../data/mockData';
+import { usePublishedProjects } from '../lib/usePublishedProjects';
 import { GitHubActivity } from './GitHubActivity';
 
 export function Projects() {
+  const { projects } = usePublishedProjects();
   return (
     <section id="projects" className="w-full scroll-mt-32 border-t border-text/10 bg-background py-24 md:py-32">
       <Container>
@@ -17,7 +18,7 @@ export function Projects() {
           className="mb-12 md:mb-16"
         />
 
-        <ProjectGrid projects={projects} limit={6} />
+        {projects.length > 0 && <ProjectGrid projects={projects} limit={6} />}
 
         <GitHubActivity className="mt-24 md:mt-32" />
       </Container>
