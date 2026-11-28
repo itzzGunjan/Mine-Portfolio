@@ -215,6 +215,32 @@ covers["docchat-flow.svg"] = frame("sand", "FULL STACK · RAG", "DocChat: chat w
     + '  <text x="80" y="640" ' + FONT + ' font-size="22" fill="' + PAPER + '">Every [n] opens the cited page with the exact sentences highlighted</text>\n'
     + '  <text x="80" y="680" ' + MONO + ' font-size="18" fill="' + MUTED + '">18 backend tests · Vitest · Docker · verified end to end in the browser</text>\n')
 
+covers["jobpilot-cover.svg"] = frame("terracotta", "AUTOMATION", "jobpilot", ARROW_DEF
+    + '  <text x="80" y="230" ' + FONT + ' font-size="26" fill="' + MUTED + '">Finds jobs that match your resume and applies for you</text>\n'
+    + box(80, 300, 240, 110, "9 job sources", "Naukri · LinkedIn · ATS", "sand")
+    + arrow(320, 355, 380, 355)
+    + box(380, 300, 240, 110, "Score 0-100", "skills · title · exp", "sage")
+    + arrow(620, 355, 680, 355)
+    + box(680, 300, 200, 110, "Top-tier?", "ask you first", "terracotta", True)
+    + arrow(880, 355, 940, 355)
+    + box(940, 300, 180, 110, "Apply", "your Chrome", "sage")
+    + box(80, 520, 330, 110, "6,171 jobs", "found in one run", "sand")
+    + box(435, 520, 330, 110, "270 matches", "scored against the resume", "sage")
+    + box(790, 520, 330, 110, "74 tests", "incl. fake job sites", "terracotta"))
+
+covers["jobpilot-flow.svg"] = frame("sage", "HOW IT APPLIES", "Polite, safe, never guesses", ARROW_DEF
+    + box(80, 290, 250, 100, "Open the job", "saved login", "sand")
+    + arrow(330, 340, 390, 340)
+    + box(390, 290, 250, 100, "Screening bot", "answers from profile", "sage")
+    + arrow(640, 340, 700, 340)
+    + box(700, 290, 200, 100, "Unknown?", "never guess", "terracotta", True)
+    + arrow(900, 340, 960, 340)
+    + box(960, 290, 160, 100, "Needs you", "", "sand")
+    + box(80, 470, 330, 100, "45 a day max", "15-40 s pauses", "sage")
+    + box(435, 470, 330, 100, "Never twice", "SQLite tracker", "sand")
+    + box(790, 470, 330, 100, "FAANG waits", "for your OK", "terracotta")
+    + '  <text x="80" y="660" ' + FONT + ' font-size="22" fill="' + MUTED + '">Accounts with Google sign-in · a private workspace per person · daily autopilot</text>\n')
+
 for name, svg in covers.items():
     (OUT / name).write_text(svg)
 print(f"wrote {len(covers)} SVGs to {OUT}")

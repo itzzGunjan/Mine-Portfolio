@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { personalInfo } from '../data/mockData';
-import { usePublishedProjects } from '../lib/usePublishedProjects';
+import { usePortfolioProjects } from '../lib/usePortfolioProjects';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { ProjectGrid } from '../components/ProjectGrid';
@@ -12,7 +12,7 @@ import { GitHubActivity } from '../sections/GitHubActivity';
  */
 export function AllProjects() {
   const navigate = useNavigate();
-  const { projects } = usePublishedProjects();
+  const { projects } = usePortfolioProjects();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -48,7 +48,7 @@ export function AllProjects() {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="hidden md:block text-text/50 font-light max-w-xs text-right leading-relaxed text-sm"
           >
-            A complete archive of web applications, interfaces, and technical experiments.
+            Every public repository on GitHub, newest first. New ones appear here as soon as they're pushed.
           </motion.p>
         </div>
       </div>

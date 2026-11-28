@@ -2,8 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useParams, Link, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
-import { projects as allProjects } from '../data/mockData';
-import { usePublishedProjects } from '../lib/usePublishedProjects';
+import { absolutizeReadme } from '../lib/autoProjects';
+import { fetchReadmeHtml, timeAgo } from '../lib/github';
+import { usePortfolioProjects } from '../lib/usePortfolioProjects';
 import { Container } from '../components/Container';
 import { SpotlightCursor } from '../components/SpotlightCursor';
 import { ProjectShowcase } from '../components/ProjectShowcase';
@@ -31,6 +32,55 @@ function RevealTitle({ text }) {
         </span>
       ))}
     </h1>
+  );
+}
+
+/** A repository's README, fetched live from GitHub (rendered and sanitised by GitHub). */
+function Readme({ fullName, github }) {
+  const [state, setState] = useState({ status: 'loading', html: '' });
+
+  // A new repository mounts a fresh <Readme key=…>, so the state starts at "loading".
+  useEffect(() => {
+    let alive = true;
+    fetchReadmeHtml(fullName).then((res) => {
+      if (!alive) return;
+      setState(res.status === 'ok'
+        ? { status: 'ready', html: absolutizeReadme(res.html, fullName) }
+        : { status: res.status, html: '' });
+    });
+    return () => {
+      alive = false;
+    };
+  }, [fullName]);
+
+  if (state.status === 'loading') {
+    return <div className="h-40 animate-pulse rounded-2xl bg-text/5" aria-label="Loading README" />;
+  }
+  if (state.status === 'missing' || state.status === 'error') {
+    return (
+      <p className="font-light text-text/60">
+        {state.status === 'missing'
+          ? 'This repository has no README yet. '
+          : "GitHub didn't answer just now (it limits how often a page can ask), so the README couldn't be shown here. "}
+        <a href={`${github}#readme`} target="_blank" rel="noopener noreferrer" className="text-terracotta underline underline-offset-4">
+          Open it on GitHub
+        </a>
+        .
+      </p>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="readme" dangerouslySetInnerHTML={{ __html: state.html }} />
+      <a
+        href={`${github}#readme`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex w-max items-center gap-2 text-xs font-semibold uppercase tracking-widest text-text/60 transition-colors hover:text-terracotta"
+      >
+        Read it on GitHub <ArrowUpRight size={14} />
+      </a>
+    </div>
   );
 }
 
@@ -108,11 +158,8 @@ const pop = {
 
 export function ProjectDetail() {
   const { id } = useParams();
-  const { projects, ready } = usePublishedProjects();
+  const { projects, ready } = usePortfolioProjects();
   const project = projects.find((p) => p.id === id);
-  // A project that exists but is not confirmed on GitHub yet: wait for the live
-  // check before redirecting, in case its repository was pushed after this build.
-  const checking = !project && !ready && allProjects.some((p) => p.id === id);
   const pageRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -134,7 +181,9 @@ export function ProjectDetail() {
   }, [id]);
 
   if (!project) {
-    return checking ? null : <Navigate to="/" replace />;
+    // Not found yet: wait for the live GitHub check (it may be a brand-new repository)
+    // before giving up and going home.
+    return ready ? <Navigate to="/" replace /> : null;
   }
 
   const index = projects.indexOf(project);
@@ -143,7 +192,12 @@ export function ProjectDetail() {
   const title = shortTitle(project.title);
   const onPlayStore = project.live?.includes('play.google');
 
-  const facts = [
+  const facts = project.auto ? [
+    { label: 'Category', value: project.category },
+    project.year && { label: 'Started', value: project.year },
+    { label: 'Language', value: project.techStack[0] },
+    project.pushedAt && { label: 'Last update', value: timeAgo(project.pushedAt) },
+  ].filter(Boolean) : [
     { label: 'Category', value: project.category },
     project.year && { label: 'Year', value: project.year },
     {
@@ -163,6 +217,7 @@ export function ProjectDetail() {
   if (project.highlights?.length) sections.push('highlights');
   if (project.features?.length) sections.push('features');
   if (project.workflow?.length) sections.push('workflow');
+  if (project.auto && project.fullName) sections.push('readme');
   sections.push('stack');
   if (images.length > 1) sections.push('screens');
   const num = (key) => String(sections.indexOf(key) + 1).padStart(2, '0');
@@ -358,6 +413,12 @@ export function ProjectDetail() {
             {sections.includes('workflow') && (
               <Block num={num('workflow')} label="How it works" title="From input to result.">
                 <Workflow steps={project.workflow} />
+              </Block>
+            )}
+
+            {sections.includes('readme') && (
+              <Block num={num('readme')} label="README" title="From the repository.">
+                <Readme key={project.fullName} fullName={project.fullName} github={project.github} />
               </Block>
             )}
 

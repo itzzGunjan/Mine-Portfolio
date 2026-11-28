@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T16:00:04.098Z",
+  "generatedAt": "2026-11-28T07:36:51.542Z",
   "cards": [
     {
       "name": "Mine-Portfolio",
@@ -11,14 +11,14 @@
       "stars": 0,
       "topics": [],
       "createdAt": "2026-11-26T15:28:57Z",
-      "pushedAt": "2026-11-26T15:52:30Z",
+      "pushedAt": "2026-11-26T16:01:19Z",
       "isNew": true,
       "image": "https://opengraph.githubassets.com/1/itzzGunjan/Mine-Portfolio",
       "latestCommit": {
-        "message": "Fix: show newly pushed repositories in the GitHub feed",
-        "date": "2026-11-26T15:52:24Z",
-        "url": "https://github.com/itzzGunjan/Mine-Portfolio/commit/a9144d5359b374559f76658a6680025ace96fce2",
-        "sha": "a9144d5"
+        "message": "Hide projects that are not on GitHub yet",
+        "date": "2026-11-26T16:01:17Z",
+        "url": "https://github.com/itzzGunjan/Mine-Portfolio/commit/2ac39b7a7f02340c62dcaf0367a20dc0f387df0a",
+        "sha": "2ac39b7"
       }
     },
     {
@@ -34,7 +34,12 @@
       "pushedAt": "2026-05-01T07:16:20Z",
       "isNew": false,
       "image": "https://opengraph.githubassets.com/1/itzzGunjan/task-manager",
-      "latestCommit": null
+      "latestCommit": {
+        "message": "add railway backend docker deploy config",
+        "date": "2026-05-01T07:16:13Z",
+        "url": "https://github.com/itzzGunjan/task-manager/commit/ea447301f98038a00668c5526c573361d0d08019",
+        "sha": "ea44730"
+      }
     },
     {
       "name": "LangChain_Models",
@@ -49,22 +54,12 @@
       "pushedAt": "2026-04-24T05:11:49Z",
       "isNew": false,
       "image": "https://opengraph.githubassets.com/1/itzzGunjan/LangChain_Models",
-      "latestCommit": null
-    },
-    {
-      "name": "Mlproject",
-      "fullName": "itzzGunjan/Mlproject",
-      "description": "",
-      "url": "https://github.com/itzzGunjan/Mlproject",
-      "homepage": null,
-      "language": null,
-      "stars": 0,
-      "topics": [],
-      "createdAt": "2025-12-13T11:50:03Z",
-      "pushedAt": "2025-12-13T11:50:03Z",
-      "isNew": false,
-      "image": "https://opengraph.githubassets.com/1/itzzGunjan/Mlproject",
-      "latestCommit": null
+      "latestCommit": {
+        "message": "implemented llm models, Chat Models",
+        "date": "2026-04-24T05:11:36Z",
+        "url": "https://github.com/itzzGunjan/LangChain_Models/commit/652ef180440a8dbfee2e1962275b294c8c63c710",
+        "sha": "652ef18"
+      }
     },
     {
       "name": "Portfolio",
@@ -79,7 +74,12 @@
       "pushedAt": "2025-09-25T18:22:15Z",
       "isNew": false,
       "image": "https://opengraph.githubassets.com/1/itzzGunjan/Portfolio",
-      "latestCommit": null
+      "latestCommit": {
+        "message": "Add files via upload",
+        "date": "2025-09-25T18:22:15Z",
+        "url": "https://github.com/itzzGunjan/Portfolio/commit/0eb57259add2c6417d76710ec670a81ab500a5cd",
+        "sha": "0eb5725"
+      }
     },
     {
       "name": "quiz-app",
@@ -94,6 +94,21 @@
       "pushedAt": "2025-09-04T20:01:41Z",
       "isNew": false,
       "image": "https://opengraph.githubassets.com/1/itzzGunjan/quiz-app",
+      "latestCommit": null
+    },
+    {
+      "name": "Store",
+      "fullName": "itzzGunjan/Store",
+      "description": "An ecommerce store...",
+      "url": "https://github.com/itzzGunjan/Store",
+      "homepage": null,
+      "language": "JavaScript",
+      "stars": 1,
+      "topics": [],
+      "createdAt": "2025-08-30T14:31:06Z",
+      "pushedAt": "2025-09-04T07:20:03Z",
+      "isNew": false,
+      "image": "https://opengraph.githubassets.com/1/itzzGunjan/Store",
       "latestCommit": null
     }
   ]

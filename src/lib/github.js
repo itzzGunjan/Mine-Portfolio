@@ -16,7 +16,6 @@ const CACHE_TTL_MS = 60 * 60 * 1000;
 const NEW_FOR_DAYS = 30;
 
 const cacheKey = (username) => `gh-activity:v2:${username.toLowerCase()}`;
-const publishedKey = (username) => `gh-published:v1:${username.toLowerCase()}`;
 
 /** Comparable form of a repository URL: lowercase, no trailing slash or .git. */
 export function normalizeUrl(url) {
@@ -174,17 +173,30 @@ export async function loadActivity(config, fetchImpl = fetch) {
   }
 }
 
-// -- Which featured projects are actually on GitHub -------------------------------
+// -- All public repositories (the Projects section is built from these) -------------
 
-/** URLs of every public repository the user owns (one shared API call). */
-export async function fetchPublishedRepos(username, fetchImpl = fetch) {
-  const repos = await getUserRepos(username, fetchImpl);
-  return repos.filter((r) => !r.private).map((r) => normalizeUrl(r.html_url));
+const reposKey = (username) => `gh-repos:v1:${username.toLowerCase()}`;
+const REPO_FIELDS = [
+  'name', 'full_name', 'html_url', 'description', 'homepage', 'language', 'topics',
+  'stargazers_count', 'created_at', 'pushed_at', 'size', 'fork', 'archived', 'disabled', 'private',
+];
+
+/** Only the fields the site uses, to keep the cache and the build snapshot small. */
+export function slimRepo(repo) {
+  const out = Object.fromEntries(REPO_FIELDS.map((k) => [k, repo[k] ?? null]));
+  out.topics = repo.topics || [];
+  return out;
 }
 
-export function readPublishedCache(username) {
+/** Every public repository the user owns (one request, shared with the activity feed). */
+export async function fetchRepos(username, fetchImpl = fetch) {
+  const repos = await getUserRepos(username, fetchImpl);
+  return repos.filter((r) => !r.private).map(slimRepo);
+}
+
+export function readReposCache(username) {
   try {
-    const raw = localStorage.getItem(publishedKey(username));
+    const raw = localStorage.getItem(reposKey(username));
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -192,21 +204,38 @@ export function readPublishedCache(username) {
 }
 
 /**
- * Published repository URLs: fresh cache, then the live API, then a stale cache.
- * Returns null when nothing is known, so callers keep their build-time list.
+ * Public repositories: fresh cache, then the live API, then a stale cache.
+ * Returns null when nothing is known, so callers keep the build-time snapshot.
  */
-export async function loadPublishedRepos(username, fetchImpl = fetch) {
-  const cached = readPublishedCache(username);
-  if (cached && Date.now() - cached.at < CACHE_TTL_MS) return cached.urls;
+export async function loadRepos(username, fetchImpl = fetch) {
+  const cached = readReposCache(username);
+  if (cached && Date.now() - cached.at < CACHE_TTL_MS) return cached.repos;
   try {
-    const urls = await fetchPublishedRepos(username, fetchImpl);
+    const repos = await fetchRepos(username, fetchImpl);
     try {
-      localStorage.setItem(publishedKey(username), JSON.stringify({ at: Date.now(), urls }));
+      localStorage.setItem(reposKey(username), JSON.stringify({ at: Date.now(), repos }));
     } catch {
       /* caching is only an optimisation */
     }
-    return urls;
+    return repos;
   } catch {
-    return cached ? cached.urls : null;
+    return cached ? cached.repos : null;
+  }
+}
+
+/**
+ * A repository's README as HTML rendered (and sanitised) by GitHub.
+ * Returns { status: 'ok', html } | { status: 'missing' } (no README) |
+ * { status: 'error' } (offline or rate-limited: the README may well exist).
+ */
+export async function fetchReadmeHtml(fullName, fetchImpl = fetch) {
+  try {
+    const res = await fetchImpl(`${API}/repos/${fullName}/readme`, {
+      headers: { Accept: 'application/vnd.github.html+json' },
+    });
+    if (res.ok) return { status: 'ok', html: await res.text() };
+    return { status: res.status === 404 ? 'missing' : 'error' };
+  } catch {
+    return { status: 'error' };
   }
 }

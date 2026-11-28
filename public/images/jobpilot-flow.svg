@@ -1,0 +1,42 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g" cx="80%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#8A9A8B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#8A9A8B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#f3efe6" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#15130f"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <text x="80" y="110" font-family="'JetBrains Mono', Menlo, monospace" font-size="22" letter-spacing="4" fill="#8A9A8B">HOW IT APPLIES</text>
+  <text x="80" y="180" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" fill="#f3efe6">Polite, safe, never guesses</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9c958a"/></marker></defs>
+  <rect x="80" y="290" width="250" height="100" rx="14" fill="none" fill-opacity="0" stroke="#A9846A" stroke-width="2"/>
+  <text x="205.0" y="334.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Open the job</text>
+  <text x="205.0" y="364.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">saved login</text>
+  <line x1="330" y1="340" x2="390" y2="340" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="390" y="290" width="250" height="100" rx="14" fill="none" fill-opacity="0" stroke="#8A9A8B" stroke-width="2"/>
+  <text x="515.0" y="334.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Screening bot</text>
+  <text x="515.0" y="364.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">answers from profile</text>
+  <line x1="640" y1="340" x2="700" y2="340" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="700" y="290" width="200" height="100" rx="14" fill="#C76A4A" fill-opacity="0.9" stroke="#C76A4A" stroke-width="2"/>
+  <text x="800.0" y="334.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#15130f">Unknown?</text>
+  <text x="800.0" y="364.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#15130f" fill-opacity="0.7">never guess</text>
+  <line x1="900" y1="340" x2="960" y2="340" stroke="#9c958a" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="960" y="290" width="160" height="100" rx="14" fill="none" fill-opacity="0" stroke="#A9846A" stroke-width="2"/>
+  <text x="1040.0" y="348.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Needs you</text>
+  <rect x="80" y="470" width="330" height="100" rx="14" fill="none" fill-opacity="0" stroke="#8A9A8B" stroke-width="2"/>
+  <text x="245.0" y="514.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">45 a day max</text>
+  <text x="245.0" y="544.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">15-40 s pauses</text>
+  <rect x="435" y="470" width="330" height="100" rx="14" fill="none" fill-opacity="0" stroke="#A9846A" stroke-width="2"/>
+  <text x="600.0" y="514.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">Never twice</text>
+  <text x="600.0" y="544.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">SQLite tracker</text>
+  <rect x="790" y="470" width="330" height="100" rx="14" fill="none" fill-opacity="0" stroke="#C76A4A" stroke-width="2"/>
+  <text x="955.0" y="514.0" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f3efe6">FAANG waits</text>
+  <text x="955.0" y="544.0" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="16" fill="#f3efe6" fill-opacity="0.7">for your OK</text>
+  <text x="80" y="660" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#9c958a">Accounts with Google sign-in · a private workspace per person · daily autopilot</text>
+
+</svg>

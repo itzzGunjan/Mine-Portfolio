@@ -75,12 +75,52 @@ export const githubFeed = {
   exclude: ["Ethara-ti", "ETHARA-", "trial"],
   // Set to a topic such as "portfolio" to show only repos tagged with it on GitHub.
   topic: null,
-  // Hide featured projects (below) until their GitHub repository has been pushed, so
-  // no "GitHub" button ever leads to a 404. They appear on their own once public.
-  hideUnpublished: true,
+  // Every public repository becomes a project card automatically (newest first);
+  // projects described below keep their full case study. false = only the ones below.
+  autoProjects: true,
 };
 
 export const projects = [
+  {
+    id: "jobpilot",
+    category: "Automation",
+    year: "2026",
+    title: "jobpilot",
+    subtitle: "Job-Application Automation, No AI Subscription",
+    description: "Finds jobs that match your resume across Naukri, LinkedIn, Glassdoor, big-tech career sites and company career pages, scores each one, and applies for you in your own browser. It answers screening questions from your profile, never guesses the rest, and always asks before applying to top-tier companies.",
+    problem: "Applying on job sites is slow and repetitive: the same searches, the same Apply clicks and the same questions about notice period, CTC and years of experience. Most auto-apply tools spray applications or need paid AI subscriptions.",
+    solution: "A rule-based matcher reads skills from the resume and scores every job on skills, title, experience and location. Playwright drives the user's own Chrome with a saved login to apply at a polite pace. A web app adds accounts, a private workspace per person, approvals for top-tier companies and a daily autopilot.",
+    highlights: [
+      "Searches 9 sources: Naukri (the site's own JSON), LinkedIn, Glassdoor, Google, Amazon and Microsoft careers, and Greenhouse, Lever, Ashby and SmartRecruiters job-board APIs",
+      "One run found 6,171 jobs and scored 270 as strong matches; jobs abroad, senior roles and far-off experience ranges are rejected with a reason",
+      "Applies on Naukri by answering the screening chatbot from the profile; unknown questions are never guessed but marked \"needs you\"",
+      "Top-tier companies (FAANG and more) are never applied to without the user's OK, enforced on every apply path and on unattended daily runs",
+      "Multi-user web app with Google or email sign-in, a private workspace per account, onboarding with resume upload and per-account daily scheduling",
+      "74 tests, including headless-Chrome runs of the apply flows against simulated Naukri and Greenhouse pages; works on macOS and Windows"
+    ],
+    features: [
+      "Rule-based resume matching, no paid AI",
+      "Naukri auto-apply with screening answers",
+      "ATS form filling (Greenhouse, Lever, Ashby)",
+      "Ask-first safeguard for top-tier companies",
+      "Google OAuth and email accounts",
+      "Private workspace per person",
+      "Daily autopilot (Task Scheduler / launchd)",
+      "Read-only public demo with sample data"
+    ],
+    workflow: [
+      "Read skills from the resume PDF with a vocabulary of about 90 skills and aliases",
+      "Search every source for jobs posted in the last 7 days",
+      "Score each job out of 100 and reject the ones that clearly don't fit",
+      "Ask the user before any top-tier company",
+      "Apply in the user's own Chrome, answering what it can and flagging the rest"
+    ],
+    techStack: ["Python", "Playwright", "FastAPI", "SQLite", "OAuth 2.0", "pydantic", "Docker"],
+    deployment: { runtime: "local app + read-only demo", platforms: "macOS · Windows" },
+    github: gh("jobpilot"),
+    image: "/images/jobpilot-cover.svg",
+    gallery: ["/images/jobpilot-cover.svg", "/images/jobpilot-dashboard.png", "/images/jobpilot-jobs.png", "/images/jobpilot-flow.svg", "/images/jobpilot-login.png"]
+  },
   {
     id: "agentic-rag",
     category: "AI Engineering",
